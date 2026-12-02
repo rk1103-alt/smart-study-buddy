@@ -41,9 +41,8 @@ Smart Study Buddy is a Flask web application that helps students turn class note
 -Copilot explained that Google frequently updates and retires model names. It suggested changing the code to use `gemini-1.5-flash` or `gemini-2.5-flash` which are the currently supported models.
 -We updated the model name in `app.py`, restarted the server, and the AI successfully generated questions without the 404 error.
 
-## Future Improvements
-
-- Add answers or explanations for the generated questions.
-- Improve the user interface and responsive design.
-- Add filtering and search for saved study history.
-- Expand testing and error handling.
+### Interaction 3: Added a free backup AI
+- We wanted to added OpenRouter a free  AI provider as backup because we were worried about hitting rate limits on Gemini. 
+- We prompted Copilot to switch the app to use OpenRouter with the meta-llama/llama-3.2-3b-instruct:free model.
+- When we tested it, the app crashed with a 404 error because OpenRouter had removed the free version of that specific model.
+-We went back to Copilot and asked it to update the model string to nvidia/nemotron-3-ultra-550b-a55b:free. We restarted the server, and it worked perfectly, giving us a free backup provider.

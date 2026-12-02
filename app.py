@@ -6,7 +6,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from flask import Flask, jsonify, render_template, request
-import google.generativeai as genai
+from openai import OpenAI
 
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE_PATH = BASE_DIR / "database.db"
@@ -41,27 +41,35 @@ def generate():
     if not isinstance(notes, str) or not notes.strip():
         return jsonify(error="Enter some notes before generating questions."), 400
 
-    api_key = os.getenv("GEMINI_API_KEY")
+    api_key = os.getenv("OPENROUTER_API_KEY")
     if not api_key:
-        return jsonify(error="GEMINI_API_KEY is not configured."), 503
+        return jsonify(error="OPENROUTER_API_KEY is not configured."), 503
 
     try:
-        print("DEBUG: Connecting to Gemini...")
-        genai.configure(api_key=api_key)
-        
-        # We are using gemini-2.5-flash which is the current free tier model
-        model = genai.GenerativeModel("gemini-3.8-flash")
-        
+        print("DEBUG: Connecting to OpenRouter...")
+        client = OpenAI(
+            api_key=api_key,
+            base_url="https://openrouter.ai/api/v1",
+        )
+
         print("DEBUG: Sending prompt to AI...")
-        response = model.generate_content(
-            "Create exactly 3 useful practice questions based on the notes. "
-            'Return only a JSON object with one key, "questions", whose value is '
-            "an array of 3 strings. Do not include answers.\n\n"
-            f"Notes:\n{notes.strip()}",
-            generation_config={"response_mime_type": "application/json"},
+        response = client.chat.completions.create(
+            model="nvidia/nemotron-3-ultra-550b-a55b:free",
+            messages=[
+                {
+                    "role": "user",
+                    "content": (
+                        "Create exactly 3 useful practice questions based on the notes. "
+                        'Return only a JSON object with one key, "questions", whose value is '
+                        "an array of 3 strings. Do not include answers.\n\n"
+                        f"Notes:\n{notes.strip()}"
+                    ),
+                }
+            ],
+            response_format={"type": "json_object"},
         )
         print("DEBUG: Response received!")
-        response_text = response.text
+        response_text = response.choices[0].message.content
         result = json.loads(response_text)
         questions = result.get("questions")
         
