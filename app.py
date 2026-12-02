@@ -54,7 +54,7 @@ def generate():
 
         print("DEBUG: Sending prompt to AI...")
         response = client.chat.completions.create(
-            model="nvidia/nemotron-3-ultra-550b-a55b:free",
+            model="openrouter/free",
             messages=[
                 {
                     "role": "user",
