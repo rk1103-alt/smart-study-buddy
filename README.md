@@ -29,7 +29,6 @@ Smart Study Buddy is an AI-powered web application that helps students study. Us
 - The UI is basic and could be styled further with CSS frameworks.
 ## Future Improvements
 
-- Add answers or explanations for the generated questions.
 - Improve the user interface and responsive design.
 - Add filtering and search for saved study history.
 - Expand testing and error handling.
