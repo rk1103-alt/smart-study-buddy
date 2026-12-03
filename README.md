@@ -21,8 +21,8 @@ Smart Study Buddy is an AI-powered web application that helps students study. Us
 7. Open `http://127.0.0.1:5000` in your browser.
 
 ## Contributions
-- **[Kipruto, Robert]:** Backend development, AI integration, database setup.
-- **[Shafer, Cassidey J]:** Frontend UI design, testing, and documentation.
+- **[Kipruto, Robert]:** Backend development and AI integration. Flask setup, connected the SQLite database, and handled all AI provider transitions (OpenAI -> Gemini -> OpenRouter). Resolved critical server bugs, including the "Ghost Server" port conflict and API rate limit errors.
+- **[Shafer, Cassidey J]:** Frontend UI/UX design and advanced feature implementation. Designed and built the history sidebar for viewing past sessions. Implemented the "Hide Answer" toggle and "Delete Session" functionality. Updated the AI prompt to generate both questions and answers.
 
 ## Known Limitations
 - The app currently only generates questions, not answers.
