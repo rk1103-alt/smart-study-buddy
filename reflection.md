@@ -30,19 +30,30 @@ Smart Study Buddy is a Flask web application that helps students turn class note
 ## Student 2: Shafer, Cassidey J
 
 ### Interaction 1: Setting Up the Local Environment
-- Getting the project running on my own computer after cloning it from GitHub, so I could test the app.
-- I asked Copilot: "I cloned this repository but when I run `python app.py` I get an error about the GEMINI_API_KEY missing. How do I fix this?"
-- Copilot explained that the `.env` file is ignored by Git for security reasons and provided instructions on how to create a local `.env` file and where to generate a free Google Gemini API key.
-- I created the `.env` file, added my own key, installed the requirements, and successfully started the server on my machine.
+- We wanted to get the project running on a second computer after cloning it from GitHub so we could develop and test the application.
+- We asked the AI Copilot how to configure the local environment, install the required dependencies, and set up the API key.
+- The AI Copilot explained that the `.env` file is ignored by Git for security reasons and provided instructions on creating a local `.env` file and obtaining an OpenRouter API key.
+- We created the `.env` file, added the API key, installed the requirements, and successfully started the server.
 
-### Interaction 2: Fixing the Outdated AI Model Error
-- When we first tried to generate questions, we got a `404 Not Found` error in the terminal.
-- We asked Copilot: "What does `models/gemini-1.5-flash-latest is not found` mean and how do we fix it?"
--Copilot explained that Google frequently updates and retires model names. It suggested changing the code to use `gemini-1.5-flash` or `gemini-2.5-flash` which are the currently supported models.
--We updated the model name in `app.py`, restarted the server, and the AI successfully generated questions without the 404 error.
+### Interaction 2: Implementing Study History
+- We wanted to allow users to access previously generated study sessions rather than losing their questions when refreshing or closing the webpage.
+- We asked the AI Copilot how to retrieve previously saved study sessions from the SQLite database and allow users to open and delete them.
+- The AI Copilot provided GET and DELETE routes for `app.py` and JavaScript functions for retrieving, displaying, and deleting saved study sessions in `index.html`.
+- We integrated the code into the existing application and added functionality to automatically refresh the study history whenever a session is generated or deleted.
 
 ### Interaction 3: Added OpenRouter a free AI
 - We wanted to add OpenRouter a free  AI provider as backup because we were worried about hitting rate limits on Gemini. 
 - We prompted Copilot to switch the app to use OpenRouter with the meta-llama/llama-3.2-3b-instruct:free model.
 - When we tested it, the app crashed with a 404 error because OpenRouter had removed the free version of that specific model.
 -We went back to Copilot and asked it to update the model string to nvidia/nemotron-3-ultra-550b-a55b:free. We restarted the server, and it worked perfectly, giving us a free backup provider.
+### Interaction 4: Implementing AI-Generated Answers
+- We wanted to generate answers alongside the practice questions so users could check their understanding.
+- We asked the AI Copilot how to modify the existing AI prompt to generate both questions and answers and add buttons to show and hide the answers.
+- The AI Copilot provided an updated prompt, JSON response format, validation code, and JavaScript for displaying the questions and answers.
+- During implementation, we encountered a Python syntax error caused by incorrect indentation in the validation loop. We provided the error to the AI assistant and used the corrected code to revise `app.py`. We also maintained compatibility with previously saved questions that did not contain answers.
+
+### Interaction 5: Improving the User Interface
+- We wanted to improve the application's layout by moving the study history into a sidebar instead of displaying it underneath the practice questions.
+- We asked the AI Copilot: "Can we put the history in the sidebar?" We also requested that the original color scheme be maintained.
+- The AI Copilot provided an updated HTML structure and CSS Flexbox styling to separate the webpage into a header, study history sidebar, and main study area.
+- We revised the layout to maintain the original colors and added a New Session button that allows users to clear their current workspace without deleting previously saved study sessions.
